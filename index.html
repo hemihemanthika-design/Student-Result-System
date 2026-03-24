@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Result System</h2>
+
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="number" id="m1" placeholder="Subject 1"><br>
+    <input type="number" id="m2" placeholder="Subject 2"><br>
+    <input type="number" id="m3" placeholder="Subject 3"><br>
+    <input type="number" id="m4" placeholder="Subject 4"><br>
+    <input type="number" id="m5" placeholder="Subject 5"><br>
+
+    <button onclick="calculate()">Get Result</button>
+
+    <h3 id="output"></h3>
+</div>
+
+<script>
+function calculate() {
+    let name = document.getElementById("name").value;
+
+    let m1 = Number(document.getElementById("m1").value);
+    let m2 = Number(document.getElementById("m2").value);
+    let m3 = Number(document.getElementById("m3").value);
+    let m4 = Number(document.getElementById("m4").value);
+    let m5 = Number(document.getElementById("m5").value);
+
+    let total = m1 + m2 + m3 + m4 + m5;
+    let avg = total / 5;
+
+    let result;
+    let grade;
+
+    if (m1 < 35 || m2 < 35 || m3 < 35 || m4 < 35 || m5 < 35) {
+        result = "Fail";
+        grade = "-";
+    } else {
+        result = "Pass";
+
+        if (avg >= 90) grade = "A+";
+        else if (avg >= 75) grade = "A";
+        else if (avg >= 60) grade = "B";
+        else grade = "C";
+    }
+
+    document.getElementById("output").innerHTML =
+        "Name: " + name + "<br>" +
+        "Total: " + total + "<br>" +
+        "Average: " + avg.toFixed(2) + "<br>" +
+        "Result: " + result + "<br>" +
+        "Grade: " + grade;
+}
+</script>
+
+</body>
+</html>
